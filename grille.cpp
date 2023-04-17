@@ -62,14 +62,14 @@ void Grille::poseTermite(Coord c, int idT){
 
 // Enlève un termite d'une case si la case en contien un, sinon renvoie une erreur
 void Grille::enleveTermite(Coord c){
-	if (numéroTermite(c) == -1){
+	if (numeroTermite(c) == -1){
 		throw runtime_error ("La case ne contient pas de termite"); // !!!!!
 	}
 	Grid[c.getLig()][c.getCol()].numero_termite = -1;
 }
 
 // Renvoies l'id du termite sur une case s'il en existe, sinon -1
-int Grille::numéroTermite(Coord c) const{
+int Grille::numeroTermite(Coord c) const{
 	return Grid[c.getLig()][c.getCol()].numero_termite;
 }
 
@@ -92,7 +92,8 @@ ostream &operator<<(ostream &out, Case C) {
 	return out;
 }
 
-ostream &operator<<(ostream &out, Grille Grid){
+
+ostream &operator<<(ostream &out, Grille G){
 	out<<" ";
 	for (int i = 0; i < tailleGrille; ++i) {
 		out << "___";
@@ -104,12 +105,12 @@ ostream &operator<<(ostream &out, Grille Grid){
 		out << "|";
 		if (lig + 1 != tailleGrille){
 			for (int col = 0; col < tailleGrille; ++col) {
-				out << " " << Grid[lig][col] << " ";
+				out << " " << G.Grid[lig][col] << " ";
 			}
 
 		}else{ // derniere ligne
 			for (int col = 0; col < tailleGrille; ++col) {
-				out << "_" << Grid[lig][col] << "_";
+				out << "_" << G.Grid[lig][col] << "_";
 			}
 		}
 		out << "|"<<endl;

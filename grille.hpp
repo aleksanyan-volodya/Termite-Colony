@@ -9,6 +9,8 @@
 
 #include "coord.hpp"
 
+
+
 struct Case
 {
 	bool estBrindille; // le contenu d'une case est {'T' : termite, '¤' : brandille, ' ' : vide}
@@ -37,7 +39,7 @@ struct Grille
 	bool contientBrindille(Coord c) const;
 	void poseTermite(Coord c, int idT);
 	void enleveTermite(Coord c);
-	int numéroTermite(Coord c) const;
+	int numeroTermite(Coord c) const;
 	bool estVide(Coord c) const;
 
 };

@@ -36,7 +36,7 @@ ostream &operator<<(ostream &out, Coord z);
 //Coord==Coord
 bool operator==(Coord z, Coord w);
 
-/*
+
 enum class Direction{
 	nordOuest, 
 	nord, 
@@ -63,5 +63,5 @@ Direction aDroite(Direction d);
 // Ameliorer ?
 Coord devantCoord(Coord coo, Direction d);
 
-*/
+
 #endif

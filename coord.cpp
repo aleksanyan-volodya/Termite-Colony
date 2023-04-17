@@ -29,19 +29,19 @@ ostream &operator<<(ostream &out, Coord z) {
 bool operator==(Coord z, Coord w) {
 	return (z.getCol()==w.getCol()) and (z.getLig()==w.getLig());
 }
-/*
+
 
 // Affiche une direction
 ostream &operator<<(ostream &out, Direction d){
 	switch(d){
-		case nordOuest: out<< "nordOuest" ;break;
-		case nord: out << "nord"; break;
-		case nordEst: out << "nordEst"; break;
-		case est: out << "est"; break;
-		case sudEst: out << "sudEst"; break;
-		case sud: out << "sud"; break;
-		case sudOuest: out << "sudOuest"; break;
-		case ouest: out << "ouest"; break;
+		case Direction::nordOuest: 	out << "nordOuest";	break;
+		case Direction::nord: 		out << "nord"; 		break;
+		case Direction::nordEst: 	out << "nordEst"; 	break;
+		case Direction::est: 		out << "est"; 		break;
+		case Direction::sudEst: 	out << "sudEst"; 	break;
+		case Direction::sud: 		out << "sud"; 		break;
+		case Direction::sudOuest: 	out << "sudOuest"; 	break;
+		case Direction::ouest: 		out << "ouest"; 	break;
 	}
 
 	return out;
@@ -51,35 +51,31 @@ ostream &operator<<(ostream &out, Direction d){
 
 // Renvoie la direction juste gauche
 Direction aGauche(Direction d){
-	return Direction[(int(d)-1) %8];
+	return Direction((int(d)+7) %8); // meme chose que faire -1 % 8
 } 
 
 // Renvoie la direction juste droite
 Direction aDroite(Direction d){
-	return Direction[(int(d)+1) %8];
+	return Direction((int(d)+1) %8);
 } 
 
 // Ameliorer ?
 Coord devantCoord(Coord coo, Direction d){
 	switch(d){
-		case nordOuest: Coord devant{coo.getLig + 1, coo.getCol - 1} ;break;
-		case nord: 		Coord devant{coo.getLig + 1, coo.getCol    }; break;
-		case nordEst: 	Coord devant{coo.getLig + 1, coo.getCol + 1}; break;
-		case est: 		Coord devant{coo.getLig,     coo.getCol + 1}; break;
-		case sudEst: 	Coord devant{coo.getLig - 1, coo.getCol + 1}; break;
-		case sud: 		Coord devant{coo.getLig - 1, coo.getCol    }; break;
-		case sudOuest: 	Coord devant{coo.getLig - 1, coo.getCol - 1}; break;
-		case ouest: 	Coord devant{coo.getLig,     coo.getCol - 1}; break;
+		case Direction::nordOuest: 	return Coord{coo.getLig() + 1, coo.getCol() - 1};
+		case Direction::nord: 		return Coord{coo.getLig() + 1, coo.getCol()    };
+		case Direction::nordEst: 	return Coord{coo.getLig() + 1, coo.getCol() + 1};
+		case Direction::est: 		return Coord{coo.getLig(),     coo.getCol() + 1};
+		case Direction::sudEst: 	return Coord{coo.getLig() - 1, coo.getCol() + 1};
+		case Direction::sud: 		return Coord{coo.getLig() - 1, coo.getCol()    };
+		case Direction::sudOuest: 	return Coord{coo.getLig() - 1, coo.getCol() - 1};
+		case Direction::ouest: 		return Coord{coo.getLig(),     coo.getCol() - 1};
+
+		default: throw runtime_error("/!\\ Rien devant"); // changer apres si besoin
 	}
 
-	return devant;
 }
 
 
 
-
-*/
-
-
-
-
+// catch (invalid_argument &e) {return false;}
