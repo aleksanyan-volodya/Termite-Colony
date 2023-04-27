@@ -10,7 +10,7 @@ using namespace std;
 
 
 
-// pour avoir la direction d'un termite affiché de manière plus éstetique su terminale
+// pour avoir la direction d'un termite affiché de manière plus éstetique sur terminale. A voir
 // Optionelle
 // array<str> dir = {"↖", "↑", "↗", "→", "↘", "↓", "↙", "←"};
 
@@ -18,6 +18,7 @@ using namespace std;
 // Initialise Grille
 // A teser !!!!!!
 Grille::Grille(){
+
 	for (int col = 0; col < tailleGrille; ++col)
 	{
 		for (int lig = 0; lig < tailleGrille; ++lig)
@@ -27,13 +28,28 @@ Grille::Grille(){
 	}
 }
 
+// Renvoie si la case contient un termite
+bool Grille::contientTermite(Coord c) const{
+	return (Grid[c.getLig()][c.getCol()].numero_termite != -1);
+}
+
+// Renvoie s'il existe une brandille sur une coordonée donné
+bool Grille::contientBrindille(Coord c) const{
+	return Grid[c.getLig()][c.getCol()].estBrindille;
+}
+
+// Renvoies si la case est vide
+bool Grille::estVide(Coord c) const{
+	return !contientBrindille(c) and !contientTermite(c);
+}
+
+
 
 // pose une brindille si la case est vide, sinon renvoies erreur
 void Grille::poseBrindille(Coord c){
 	if ( !estVide(c) ){
 		throw runtime_error ("La case n'est pas vide"); // !!!!!
 	}
-
 	Grid[c.getLig()][c.getCol()].estBrindille = true;
 }
 
@@ -42,18 +58,14 @@ void Grille::enleveBrindille(Coord c){
 	if ( !contientBrindille(c) ){
 		throw runtime_error ("La case ne contient pas de brandille"); // !!!!!
 	}
+
 	Grid[c.getLig()][c.getCol()].estBrindille = false;
 }
 
-// Renvoie s'il existe une brandille sur une coordonée donné
-bool Grille::contientBrindille(Coord c) const{
-	return Grid[c.getLig()][c.getCol()].estBrindille;
-}
 
 // Pose un termite si la case est vide, sinon renvoies une erreur
 void Grille::poseTermite(Coord c, int idT){
 	if ( !estVide(c) ){
-
 		throw runtime_error ("La case n'est pas vide"); // !!!!!
 	}
 
@@ -62,32 +74,29 @@ void Grille::poseTermite(Coord c, int idT){
 
 // Enlève un termite d'une case si la case en contien un, sinon renvoie une erreur
 void Grille::enleveTermite(Coord c){
-	if (numeroTermite(c) == -1){
+	if (!contientTermite(c)){
 		throw runtime_error ("La case ne contient pas de termite"); // !!!!!
 	}
+
 	Grid[c.getLig()][c.getCol()].numero_termite = -1;
 }
+
 
 // Renvoies l'id du termite sur une case s'il en existe, sinon -1
 int Grille::numeroTermite(Coord c) const{
 	return Grid[c.getLig()][c.getCol()].numero_termite;
 }
 
-// Renvoies si la case est vide
-bool Grille::estVide(Coord c) const{
-	return !Grid[c.getLig()][c.getCol()].estBrindille and Grid[c.getLig()][c.getCol()].numero_termite == -1;
-	
-}
 
 ostream &operator<<(ostream &out, Case C) {
-	if (C.estBrindille){
+	if (contientBrindille(C)){
 		out << "¤";
 	} 
-	else if (C.numero_termite == -1) {
-		out << " "; 
+	else if (contientTermite(C)) {
+		out << "T"; 
 	} 
 	else{
-		out << "T";
+		out << " ";
 	}
 	return out;
 }

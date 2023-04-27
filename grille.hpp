@@ -10,7 +10,6 @@
 #include "coord.hpp"
 
 
-
 struct Case
 {
 	bool estBrindille; // le contenu d'une case est {'T' : termite, '¤' : brandille, ' ' : vide}
@@ -23,24 +22,28 @@ struct Case
 ostream &operator<<(ostream &out, Case C);
 
 
+
 struct Grille
 {
 	// attribut
 	array<array<Case, tailleGrille>, tailleGrille> Grid;
-	// Case Grid [tailleGrille][tailleGrille];
 	
 	//Constructeurs
 	//Optimser
 	Grille();
 
 	// methodes
+	bool contientBrindille(Coord c) const;
+	bool contientTermite(Coord c) const;
+	bool estVide(Coord c) const;
+	
+	int numeroTermite(Coord c) const;
+
 	void poseBrindille(Coord c);
 	void enleveBrindille(Coord c);
-	bool contientBrindille(Coord c) const;
+	
 	void poseTermite(Coord c, int idT);
 	void enleveTermite(Coord c);
-	int numeroTermite(Coord c) const;
-	bool estVide(Coord c) const;
 
 };
 

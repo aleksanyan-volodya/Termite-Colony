@@ -10,15 +10,16 @@ all: main
 	$(CXX) -o $@ -c $< $(CXXFLAGS)
 
 # fichier executable
-main: coord.o grille.o main.o
+main: Termite.o coord.o grille.o main.o
 	$(CXX) -o $@ $^ $(LDFLAGS)
 
 # main: coord.o grille.o main.o
 # 	$(CXX) -o $@ $^ $(SFML_BRR)
 
 # fichiers objets
-main.o: main.cpp grille.hpp coord.hpp
+main.o: main.cpp grille.hpp coord.hpp Termite.hpp
 # main.o: main.cpp grille.hpp coord.hpp $(SFML_BRR)
+Termite.o: Termite.hpp grille.hpp coord.hpp
 grille.o: grille.hpp coord.hpp
 coord.o: coord.hpp
 test.o: test.cpp
@@ -26,7 +27,7 @@ test.o: test.cpp
 
 
 #APRES  termite.o grille.o jeu.o
-tests: test.o coord.o grille.o
+tests: test.o coord.o grille.o Termite.o
 	$(CXX) -o $@ $^ $(LDFLAGS)
 
 

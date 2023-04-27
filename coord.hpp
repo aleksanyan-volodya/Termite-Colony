@@ -3,20 +3,12 @@
 #include <string>
 #include <array>
 
-// using namespace std;
 
 #ifndef COORD_HPP
 #define COORD_HPP
 
-/*
-const float probaTourner = 0.1; // 10%
-const int dureeSablier = 6;
-
-
-*/
-
+// Changer en entier positive
 const int tailleGrille = 10; // Taille de la grille
-
 
 class Coord
 {
@@ -29,12 +21,12 @@ class Coord
 		int getLig() const { return lig; }
 };
 
-
 //Afficher Coord sous forme (lig, col)
 ostream &operator<<(ostream &out, Coord z);
 
 //Coord==Coord
 bool operator==(Coord z, Coord w);
+
 
 
 enum class Direction{
@@ -57,11 +49,10 @@ Direction aGauche(Direction d);
 // Renvoie la direction juste droite
 Direction aDroite(Direction d);
 
-//Renvoie la direction inverse
+// Renvoie la direction inverse
 Direction demi_tour(Direction d);
 
 // Ameliorer ?
 Coord devantCoord(Coord coo, Direction d);
-
 
 #endif
