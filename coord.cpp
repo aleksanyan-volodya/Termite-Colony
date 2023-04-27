@@ -71,11 +71,24 @@ Coord devantCoord(Coord coo, Direction d){
 		case Direction::sudOuest: 	return Coord{coo.getLig() - 1, coo.getCol() - 1};
 		case Direction::ouest: 		return Coord{coo.getLig(),     coo.getCol() - 1};
 
-		default: throw runtime_error("/!\\ Rien devant"); // changer apres si besoin
+		default: throw runtime_error("/!\\ Ce dafault n'est pas normal"); // changer apres si besoin
 	}
 
 }
 
+//Effectue un demi-tour.
+Coord demi_tour(Coord c, Direction d){
+	c=devantCoord(c,d);
 
+	for (int i=0; i<4; i++){
+		d=aDroite(d);
+	}
+	c=devantCoord(c,d);
+	return c;
+}
 
+// Renvoie la direction inverse
+Direction demi_tour(Direction d){
+	return Direction((int(d)+4)%8);
+}
 // catch (invalid_argument &e) {return false;}

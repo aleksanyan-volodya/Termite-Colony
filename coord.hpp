@@ -20,8 +20,8 @@ const int tailleGrille = 10; // Taille de la grille
 
 class Coord
 {
-	int lig;
 	int col;
+	int lig;
 
 	public:
 		Coord(int ligne, int colonne);
@@ -57,11 +57,14 @@ Direction aGauche(Direction d);
 // Renvoie la direction juste droite
 Direction aDroite(Direction d);
 
-
-
+//Renvoie la direction inverse
+Direction demi_tour(Direction d);
 
 // Ameliorer ?
 Coord devantCoord(Coord coo, Direction d);
+
+//effectue un demi-tour
+Coord demi_tour(Coord c, Direction d);
 
 
 #endif

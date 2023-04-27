@@ -1,2 +1,91 @@
-#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
+#define DOCTEST_CONFIG_IMPLEMENT
 #include "doctest.h"
+
+#include <exception>
+#include <iostream>
+#include <string>
+#include <array>
+
+using namespace std;
+#include "coord.hpp"
+#include "grille.hpp"
+
+
+
+TEST_CASE("Constructeur de la classe coord"){
+	
+	CHECK_THROWS_AS(Coord(0,tailleGrille+1),invalid_argument);
+	CHECK_THROWS_AS(Coord(tailleGrille+1,0),invalid_argument);
+	CHECK_THROWS_AS(Coord(-1,tailleGrille-1),invalid_argument);
+	CHECK_THROWS_AS(Coord(tailleGrille-1,-1),invalid_argument);
+	CHECK_THROWS_AS(Coord(tailleGrille,-tailleGrille),invalid_argument);
+	
+	for (int i=0;i<tailleGrille; i++){
+		for (int j=0;j<tailleGrille; j++){
+			bool test = (Coord{i,j}.getLig() == i) and (Coord{i,j}.getCol()==j);
+			CHECK(test);
+		}
+	}
+}
+
+
+TEST_CASE("opérateur d'égalité"){
+	CHECK_FALSE(Coord(0,tailleGrille)==Coord(tailleGrille,0));
+	CHECK(Coord(tailleGrille,tailleGrille)==Coord(tailleGrille, tailleGrille));
+	CHECK_FALSE(Coord(1,5)==Coord(3,2));
+	CHECK(Coord(3,8)==Coord(3,8));
+	
+}
+
+TEST_CASE("fonctions aGauche et aDroite"){
+	for(int i=0; i<8; i++){
+		CHECK(static_cast<int>(aGauche(static_cast<Direction>(i)))==static_cast<int>(Direction((i+7)%8)));
+		CHECK(static_cast<int>(aDroite(static_cast<Direction>(i)))==static_cast<int>(Direction((i+1)%8)));
+		CHECK(static_cast<int>(aGauche(aDroite(static_cast<Direction>(i))))==i);
+		CHECK(static_cast<int>(aDroite(aGauche(static_cast<Direction>(i))))==i);
+	}
+}
+
+
+
+TEST_CASE("fonction devantCoord"){
+	Direction d = Direction::nord;
+	int lig;
+	int col;
+	CHECK(devantCoord(Coord(3,4), Direction::nord)==Coord(4,4));
+	CHECK(devantCoord(Coord(2,7), Direction::nordEst)==Coord(3,8));
+	CHECK(devantCoord(Coord(5,1), Direction::est)==Coord(5,2));
+	CHECK(devantCoord(Coord(8,6), Direction::sudEst)==Coord(7,7));
+	CHECK(devantCoord(Coord(3,4), Direction::sud)==Coord(2,4));
+	CHECK(devantCoord(Coord(1,2), Direction::sudOuest)==Coord(0,1));
+	CHECK(devantCoord(Coord(6,4), Direction::ouest)==Coord(6,3));
+	CHECK(devantCoord(Coord(8,4), Direction::nordOuest)==Coord(9,3));
+	CHECK_THROWS_AS(devantCoord(Coord(0,tailleGrille), Direction::sudEst), invalid_argument);
+	CHECK_THROWS_AS(devantCoord(Coord(tailleGrille, 3), Direction::nord), invalid_argument);
+	CHECK_THROWS_AS(devantCoord(Coord(tailleGrille, tailleGrille), Direction::nordEst), invalid_argument);
+	CHECK_THROWS_AS(devantCoord(Coord(0, 3), Direction::sud), invalid_argument);
+	CHECK_THROWS_AS(devantCoord(Coord(1, 0), Direction::ouest), invalid_argument);
+	CHECK_THROWS_AS(devantCoord(Coord(0, 0), Direction::sudOuest), invalid_argument);
+	CHECK_THROWS_AS(devantCoord(Coord(tailleGrille, 0), Direction::nordEst), invalid_argument);
+	CHECK_THROWS_AS(devantCoord(Coord( 2, tailleGrille), Direction::est), invalid_argument);
+
+	for (int _=0; _<=30; _++){
+		d=Direction(static_cast<Direction>(rand() % (8)));
+		lig=rand() % (tailleGrille - 2) + 1;
+		col=rand() % (tailleGrille - 2) + 1;
+		CHECK(demi_tour(Coord(lig,col),d)==Coord(lig,col));
+	}
+}
+
+
+
+int main(int argc, const char** argv)
+{
+	doctest::Context context(argc, argv);
+	int res = context.run(); // run doctest
+	context.setAsDefaultForAssertsOutOfTestCases();
+	if (context.shouldExit()) return res;
+
+	cout << "OK"<< endl;
+	return 0;
+}
