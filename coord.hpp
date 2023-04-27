@@ -63,8 +63,5 @@ Direction demi_tour(Direction d);
 // Ameliorer ?
 Coord devantCoord(Coord coo, Direction d);
 
-//effectue un demi-tour
-Coord demi_tour(Coord c, Direction d);
-
 
 #endif

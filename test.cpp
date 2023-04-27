@@ -47,6 +47,18 @@ TEST_CASE("fonctions aGauche et aDroite"){
 }
 
 
+//Effectue un demi-tour. Pour tests
+Coord demi_tour(Coord c, Direction d);
+Coord demi_tour(Coord c, Direction d){
+	c=devantCoord(c,d);
+
+	for (int i=0; i<4; i++){
+		d=aDroite(d);
+	}
+	c=devantCoord(c,d);
+	return c;
+}
+
 
 TEST_CASE("fonction devantCoord"){
 	Direction d = Direction::nord;

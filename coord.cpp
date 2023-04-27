@@ -34,7 +34,7 @@ bool operator==(Coord z, Coord w) {
 // Affiche une direction
 ostream &operator<<(ostream &out, Direction d){
 	switch(d){
-		case Direction::nordOuest: 	out << "nordOuest";	break;
+		case Direction::nordOuest: out << "nordOuest";	break;
 		case Direction::nord: 		out << "nord"; 		break;
 		case Direction::nordEst: 	out << "nordEst"; 	break;
 		case Direction::est: 		out << "est"; 		break;
@@ -49,12 +49,12 @@ ostream &operator<<(ostream &out, Direction d){
 
 
 
-// Renvoie la direction juste gauche
+// Renvoie la direction juste à gauche
 Direction aGauche(Direction d){
-	return Direction((int(d)+7) %8); // meme chose que faire -1 % 8
+	return Direction((int(d)+7) %8); // meme chose que faire -1 % 8 en maths
 } 
 
-// Renvoie la direction juste droite
+// Renvoie la direction juste à droite
 Direction aDroite(Direction d){
 	return Direction((int(d)+1) %8);
 } 
@@ -63,28 +63,16 @@ Direction aDroite(Direction d){
 Coord devantCoord(Coord coo, Direction d){
 	switch(d){
 		case Direction::nordOuest: 	return Coord{coo.getLig() + 1, coo.getCol() - 1};
-		case Direction::nord: 		return Coord{coo.getLig() + 1, coo.getCol()    };
-		case Direction::nordEst: 	return Coord{coo.getLig() + 1, coo.getCol() + 1};
-		case Direction::est: 		return Coord{coo.getLig(),     coo.getCol() + 1};
-		case Direction::sudEst: 	return Coord{coo.getLig() - 1, coo.getCol() + 1};
-		case Direction::sud: 		return Coord{coo.getLig() - 1, coo.getCol()    };
-		case Direction::sudOuest: 	return Coord{coo.getLig() - 1, coo.getCol() - 1};
-		case Direction::ouest: 		return Coord{coo.getLig(),     coo.getCol() - 1};
+		case Direction::nord: 			return Coord{coo.getLig() + 1, coo.getCol()    };
+		case Direction::nordEst: 		return Coord{coo.getLig() + 1, coo.getCol() + 1};
+		case Direction::est: 			return Coord{coo.getLig(),     coo.getCol() + 1};
+		case Direction::sudEst: 		return Coord{coo.getLig() - 1, coo.getCol() + 1};
+		case Direction::sud: 			return Coord{coo.getLig() - 1, coo.getCol()    };
+		case Direction::sudOuest: 		return Coord{coo.getLig() - 1, coo.getCol() - 1};
+		case Direction::ouest: 			return Coord{coo.getLig(),     coo.getCol() - 1};
 
-		default: throw runtime_error("/!\\ Ce dafault n'est pas normal"); // changer apres si besoin
+		default: throw runtime_error("/!\\ Cette erreur ne doit pas avoir lieu"); // changer apres si besoin
 	}
-
-}
-
-//Effectue un demi-tour.
-Coord demi_tour(Coord c, Direction d){
-	c=devantCoord(c,d);
-
-	for (int i=0; i<4; i++){
-		d=aDroite(d);
-	}
-	c=devantCoord(c,d);
-	return c;
 }
 
 // Renvoie la direction inverse
