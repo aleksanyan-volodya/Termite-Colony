@@ -1,0 +1,169 @@
+// Termite.cpp
+
+#include <exception>
+#include <iostream>
+
+#include <random>
+#include <vector>
+
+using namespace std;
+
+#include "Termite.hpp"
+#include "grille.hpp"
+#include "coord.hpp"
+
+
+
+Termite::Termite(int id, Coord coord) : idT{id}, coordonnee{coord}{
+	if (int(liste_de_termites.size()) != id ){
+		throw invalid_argument("Chaque termite doit être doté d'un id unique!");
+	}
+
+	if(coordonnee.getLig()<0 or coordonnee.getLig()>TAILLE_GRILLE or coordonnee.getCol()<0 or coordonnee.getCol()>TAILLE_GRILLE) {
+		throw invalid_argument("coordonnées non valides!");
+	}
+}
+
+
+Direction Termite::directionTermite() const{
+	//Donne la direction vers laquelle est orienté le termite
+	return direction;
+}
+
+Coord Termite::devantTermite() const{
+	//Donne les coordonnée de la case devant le termite.
+	return devantCoord(coordonnee, direction);
+}
+
+bool Termite::porteBrindille() const{
+	//Indique si le termite porte une brindille.
+	return brindille;
+}
+
+void Termite::tourneADroite(){
+	//Le termite effectue un 8e de tour sur sa droite.
+	direction=aDroite(direction);}
+
+void Termite::tourneAGauche(){
+	//Le termite effectue un 8e de tour sur sa gauche.
+	direction=aGauche(direction);}
+
+void Termite::tourneAleat(){
+	//Réoriente le termite de façon aléatoire.
+	rand()%2 ? tourneAGauche() : tourneADroite();}
+
+bool Termite::laVoieEstLibre(const Grille &g) {
+	//indique si la case devantTermite est vide.
+	try{
+		tourneSurPlace = !g.estVide(devantTermite());
+	}
+	catch (invalid_argument &e) {
+		tourneSurPlace = true;
+	}
+
+	return !tourneSurPlace;}
+
+bool Termite::brindilleEnFace(const Grille &g) const{
+	//Indique si la case devantTermite contient une brindille.
+	try {
+		return g.contientBrindille(devantTermite());
+	}
+	catch (invalid_argument &e) {
+		return false;
+	}
+}
+
+int Termite::nbVoisinsLibres(const Grille &g) {
+	//Renvoie le nombre de cases vides autour du termite.
+	int res = 0;
+	for(int i=0;i<=7;i++){
+		if(laVoieEstLibre(g)){
+			res++;
+		}
+		tourneADroite();
+	}
+	return res;
+}
+
+bool Termite::enferme(const Grille &g){
+	for (int i = 0; i <= 7; ++i)
+	{
+		if (laVoieEstLibre(g)) return false;
+		tourneADroite();
+	}
+	return true;
+}
+
+void Termite::avanceTermite(Grille &g){
+	try{
+		g.enleveTermite(coordonnee);
+
+		coordonnee = devantCoord(coordonnee, direction);
+
+		g.poseTermite(coordonnee, idT);
+
+		++probaPoserBrindille;
+	}
+	catch(invalid_argument &e){return;}
+}
+
+void Termite::marcheAleatoire(Grille &g){
+	// tourne aleatoirement si atteint les bords de la grille
+	try{
+  		devantCoord(coordonnee, direction);
+		if (!enferme(g)){
+			// le termite avance tout droit à {PROBA_AVANCER}% des cas
+			if ((rand()%100)+1 <= PROBA_AVANCER) avanceTermite(g);
+			//Sinon il tourne à droite tant que la case en face de lui n'est pas libre
+			else 								tourneAleat();
+		}
+	}catch(invalid_argument &e){
+		tourneAleat();
+	}
+}
+
+void Termite::chargeBrindille(Grille &g){
+	//Charge le termite d'une brindille.
+	if (!brindille){
+		try{
+			g.enleveBrindille(devantTermite());
+			brindille = true;
+  			probaPoserBrindille = 0;
+
+			avanceTermite(g);
+		}
+		catch(invalid_argument &e){return;}
+	}
+}
+
+void Termite::dechargeBrindille(Grille &g){
+	//décharge le termite de sa brindille.
+	if (brindille){
+		try{
+			g.poseBrindille(devantTermite());
+			brindille = false;
+  			probaPoserBrindille = 0;
+			tourneSurPlace = true;
+		}
+		catch(invalid_argument &e){return;}
+	}
+}
+
+void Termite::chargeOuDechargeBrindille (Grille &g){
+
+	if (probaPoserBrindille >= NB_DEPLACEMENTS){
+		// essaie de charger la brindille
+		try {
+			chargeBrindille(g);
+		}
+		catch(invalid_argument &e){
+			// Sinon essaie de decharger la decharger
+			try{
+				dechargeBrindille(g);
+			}
+			catch ( invalid_argument &e ){
+				return;
+			}
+		}
+	}
+}

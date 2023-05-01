@@ -1,7 +1,6 @@
 #include <exception>
 #include <iostream>
-#include <string>
-#include <array>
+
 
 using namespace std;
 
@@ -9,9 +8,10 @@ using namespace std;
 #include "grille.hpp"
 
 
-//Creer Coord
+
+//Creer Coord et renvoie une erreur lorsqu'on accede en dehors des bords
 Coord::Coord(int ligne, int colonne) : col{colonne}, lig{ligne} {
-   if ( !( (0 <= ligne and ligne <= tailleGrille) && (0 <= colonne and colonne <= tailleGrille) ))
+   if ( !( (0 <= ligne and ligne <= TAILLE_GRILLE) && (0 <= colonne and colonne <= TAILLE_GRILLE) ))
        throw invalid_argument("/!\\ Coordonnée non valide");
 }
 
@@ -34,14 +34,14 @@ bool operator==(Coord z, Coord w) {
 // Affiche une direction
 ostream &operator<<(ostream &out, Direction d){
 	switch(d){
-		case Direction::nordOuest: out << "nordOuest";	break;
-		case Direction::nord: 		out << "nord"; 		break;
-		case Direction::nordEst: 	out << "nordEst"; 	break;
-		case Direction::est: 		out << "est"; 		break;
-		case Direction::sudEst: 	out << "sudEst"; 	break;
-		case Direction::sud: 		out << "sud"; 		break;
-		case Direction::sudOuest: 	out << "sudOuest"; 	break;
-		case Direction::ouest: 		out << "ouest"; 	break;
+		case Direction::nordOuest: out << "↖";	break;
+		case Direction::nord: 		out << "↑"; break;
+		case Direction::nordEst: 	out << "↗"; break;
+		case Direction::est: 		out << "→"; break;
+		case Direction::sudEst: 	out << "↘"; break;
+		case Direction::sud: 		out << "↓"; break;
+		case Direction::sudOuest: 	out << "↙"; break;
+		case Direction::ouest: 		out << "←"; break;
 	}
 
 	return out;
@@ -58,6 +58,7 @@ Direction aGauche(Direction d){
 Direction aDroite(Direction d){
 	return Direction((int(d)+1) %8);
 } 
+
 
 // Ameliorer ?
 Coord devantCoord(Coord coo, Direction d){
@@ -80,3 +81,4 @@ Direction demi_tour(Direction d){
 	return Direction((int(d)+4)%8);
 }
 // catch (invalid_argument &e) {return false;}
+

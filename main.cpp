@@ -1,75 +1,177 @@
+// main.cpp
+
 #include <exception>
 #include <iostream>
+#include <string>
+#include <vector>
+#include <stdlib.h>
+#include <unistd.h>
 
 using namespace std;
 
 #include "coord.hpp"
 #include "grille.hpp"
+#include "Termite.hpp"
 
-/*#include <SFML/Graphics.hpp>
-sf::Color LiGreen(78, 193, 13);
-sf::Color DeGreen(63,155,11);
-int main(int argc, char const *argv[]){
-    // SFML window
-    sf::RenderWindow window(sf::VideoMode(800, 800), "10x10 Grid");
-    // background color
-    window.clear(sf::Color::White);
-    // taille de carreaux
-    float squareSize = 40.0f;
-    // Dessine la grille
-    for (int i = 0; i < tailleGrille; i++){
-        for (int j = 0; j < tailleGrille; j++)
-        {
-            // carre
-            sf::RectangleShape square(sf::Vector2f(squareSize, squareSize));
 
-            // Position de carree
-            square.setPosition(i * squareSize, j * squareSize);
+// Affichage de termite
+ostream &operator<<(ostream &out, Termite termite) {
+    out << termite.directionTermite();
+    return out;
+}
 
-            // couleur de carree
-            if ((i+j)%2) square.setFillColor(DeGreen);
-            else square.setFillColor(LiGreen);
+// Affichage de grille
+ostream &operator<<(ostream &out, Grille G){
+    // debut premiere ligne
+    out<<" ";
+    for (int i = 0; i < TAILLE_GRILLE; ++i) {
+        out << "===";
+    }
+    out << endl;
+    // fin premiere ligne
 
-            // Dessine carree
-            window.draw(square);
-        }}
-    // affiche window
-    window.display();
-    // main loop
-    while (window.isOpen()){
-        // Process events
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            // Close the window if the close button is pressed
-            if (event.type == sf::Event::Closed)
-            {
-                window.close();
+    // cases du grille
+    for (int lig = 0; lig < TAILLE_GRILLE; ++lig) {
+        
+        out << "|"; // mur gauche
+
+        if (lig + 1 != TAILLE_GRILLE){
+            for (int col = 0; col < TAILLE_GRILLE; ++col) {
+
+                out << " "; // on met un espace pour faire beau
+
+                // termites
+                if (G.contientTermite({lig,col}) ){
+                    out << liste_de_termites[G.Grid[lig][col].numero_termite];
+                }
+                // brindilles
+                else if (G.contientBrindille({lig,col})){
+                    out << "#";
+                }
+                // vide
+                else{
+                    out << " ";
+                }
+
+                out << " "; // on met un espace pour faire beau
+            }
+
+        }else{ // derniere ligne
+            for (int col = 0; col < TAILLE_GRILLE; ++col) {
+                
+                out << "_"; // mur d'en bas
+
+                // termites
+                if (G.contientTermite({lig,col}) ){
+                    out << liste_de_termites[G.Grid[lig][col].numero_termite];
+                }
+                // brindilles
+                else if (G.contientBrindille({lig,col})){
+                    out << "#";
+                }
+                // vide
+                else{
+                    out << "_";
+                }
+
+                out << "_"; // mur d'en bas
             }
         }
+
+        out << "||"<<endl; // mur de droite
     }
-    return 0;}*/
 
-int main(int argc, char const *argv[])
-{
+    return out;
+}
+
+// Genere les termites
+void generationTermites(Grille &grille){
+
+  int col;
+  int lig;
+  
+  //Trouve une case vide dans la grille
+  for (int i = 0; i < NB_TERMITES; ++i){
+    do {
+      col = rand()%TAILLE_GRILLE;
+      lig = rand()%TAILLE_GRILLE;
+    } while(!grille.estVide({lig, col}));
+
+    //Place le termite dans la bonne case
+    grille.Grid[lig][col].numero_termite = i;
+
+    // Stock le termite dans le vecteur
+    liste_de_termites.push_back(Termite(i, {lig, col}));
+  }
+}
+
+// Genere les brandilles dans la grille
+void generationBrindille(Grille &grille){
+
+  int lig;
+  int col;
+  
+  //Trouve une case vide dans la grille
+  for (int i = 0; i < NB_BRINDILLE; ++i){
+    do {
+      lig = rand()%TAILLE_GRILLE;
+      col = rand()%TAILLE_GRILLE;
+    } while(!grille.estVide({lig,col}));
+
+    grille.poseBrindille({lig,col});
+  }
+}
+
+// Cette fonction a été trouvé sur internets
+// Elle permet de sairir un inmput lors d'execution
+bool controlleur(int &nbPas){
+
+  string input;
+  
+  // Lis la saisi
+  getline (cin, input);
+
+  // Modifie le nombre de pas
+  if (input == "1") nbPas *=2;
+  else if (input == "2") nbPas /= 2;
+
+  //Arrete le programme si "3" est saisi
+  return (input != "3");
+}
 
 
-	Grille g;
-	int l;
-	int c;
-	int r;
-	int id=0;
-	for(int i =0; i<21; i++){
-		l=rand()%(tailleGrille+1);
-		c= rand()%(tailleGrille+1);
-		r= rand()%2;
-		if(g.estVide(Coord(l,c)) and r==1){
-			g.poseTermite(Coord(l,c), id);
-			id++;
-		} else if (g.estVide(Coord(l,c)) and r==0){
-			g.poseBrindille(Coord(l,c));
-		}
-	}
-	cout << g << endl;
-	return 0;
+int main(int argc, char const *argv[]){
+
+    srand (time(0));
+	
+    // initialisation de grille
+    Grille grille;
+    generationTermites(grille);
+    generationBrindille(grille);
+
+
+    int nbPas = 0;
+    cout << "Saisir le nombre de pas: " ;
+    cin >> nbPas;
+	
+    // la boucle du jeu
+    while(controlleur(nbPas)){
+
+        // Les actions du jeu
+        for (int i = 0; i < nbPas; ++i){
+            for (int i = 0; i < NB_TERMITES; ++i){
+                liste_de_termites[i].marcheAleatoire(grille);
+                liste_de_termites[i].chargeOuDechargeBrindille(grille);
+            }
+        }
+
+        system("clear");
+        usleep(1000); // pour faire moins rapide
+        cout << grille << endl;
+    }
+
+    // l'etat finale de la grille
+	cout << grille << endl;
+	
+    return 0;
 }
