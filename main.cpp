@@ -14,19 +14,22 @@ using namespace std;
 #include "Termite.hpp"
 #include "Termite.cpp"
 
+//HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+
 
 // Affichage de termite
-ostream &operator<<(ostream &out, Termite termite) {
-    out << termite.directionTermite();
+ostream &operator<<(ostream &out, Termite termite) { //
+    if (termite.nidTermite() == 1) { out << "\x1B[31" ;}
+    out <<termite.directionTermite();
     return out;
 }
 
 // Affichage de grille
 ostream &operator<<(ostream &out, Grille G){
     // debut premiere ligne
-    out<<" ";
+    out<<"\033[47m" << " ";
     for (int i = 0; i < TAILLE_GRILLE; ++i) {
-        out << "===";
+        out << "___";
     }
     out << endl;
     // fin premiere ligne
@@ -47,7 +50,8 @@ ostream &operator<<(ostream &out, Grille G){
                 }
                 // brindilles
                 else if (G.contientBrindille({lig,col})){
-                    out << "#";
+
+                    out << "#"; //
                 }
                 // vide
                 else{
@@ -68,7 +72,7 @@ ostream &operator<<(ostream &out, Grille G){
                 }
                 // brindilles
                 else if (G.contientBrindille({lig,col})){
-                    out << "#";
+                    out << "#"; //
                 }
                 // vide
                 else{
@@ -81,7 +85,7 @@ ostream &operator<<(ostream &out, Grille G){
 
         out << "||"<<endl; // mur de droite
     }
-
+    //out << "\033[m";
     return out;
 }
 
@@ -103,6 +107,7 @@ void generationTermites(Grille &grille){
 
     // Stock le termite dans le vecteur
     liste_de_termites.push_back(Termite(i, {lig, col}));
+    // à mettre non-random après
   }
 }
 
@@ -119,24 +124,25 @@ void generationBrindille(Grille &grille){
       col = rand()%TAILLE_GRILLE;
     } while(!grille.estVide({lig,col}));
 
-    grille.poseBrindille({lig,col});
+    grille.poseBrindille({lig,col}, 0);
   }
 }
 
-// Cette fonction a été trouvé sur internets
+// Cette fonction a été trouvé sur internet
 // Elle permet de sairir un inmput lors d'execution
 bool controlleur(int &nbPas){
 
   string input;
   
-  // Lis la saisi
+  // Pour lire l'input
   getline (cin, input);
 
-  // Modifie le nombre de pas
+  // Le nombre de pas
   if (input == "1") nbPas *=2;
   else if (input == "2") nbPas /= 2;
-  else if (input == "3") return false;
+  
   //Arrete le programme si "3" est saisi
+  if (input == "3") return false;
   return true;
 }
 
@@ -156,8 +162,8 @@ int main(int argc, char const *argv[]){
     cin >> nbPas;
 	
     // la boucle du jeu
-    // while(controlleur(nbPas)){
-    while(true){
+    while(controlleur(nbPas)){
+    //while(true){
 
         // Les actions du jeu
         for (int i = 0; i < nbPas; ++i){

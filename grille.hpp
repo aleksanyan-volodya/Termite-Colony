@@ -14,12 +14,12 @@ const int TAILLE_GRILLE = 10; // Taille de la grille
 const int NB_BRINDILLE = 30;
 
 struct Case{
-	bool estBrindille; // Une brindille ?
+	int estBrindille; // -1 vide, 0 :blanc, ... : nid
 	int numero_termite; // -1 si ce n'est pas un termite
 
 	// Constructeurs
-	Case() : estBrindille{false}, numero_termite{-1} {} // Creation d'une case vide
-	Case(bool brindille, int idT) : estBrindille{brindille}, numero_termite{idT} {}
+	Case() : estBrindille{-1}, numero_termite{-1} {} // Creation d'une case vide
+	Case(int brindille, int idT) : estBrindille{brindille}, numero_termite{idT} {}
 };
 
 struct Grille{
@@ -41,14 +41,17 @@ struct Grille{
 	// Renvoies si la case est vide
 	bool estVide(Coord c) const;
 	
+	//void changerCouleur(Coord c, int couleur); // chnage la couleur de la brindille
 
 	// Renvoies l'id du termite sur une case s'il en existe, sinon -1
 	int numeroTermite(Coord c) const;
 
+	// Renvoies l'id du termite sur une case s'il en existe, sinon -1
+	int couleurBrindille(Coord c) const;
 	// Enlève une brandille si la case contient un, sinon renvoie une erreur
 	void enleveBrindille(Coord c);
-	// pose une brindille si la case est vide, sinon renvoies erreur
-	void poseBrindille(Coord c);
+	// pose une brindille en fonction de ca couleur si la case est vide, sinon renvoies erreur
+	void poseBrindille(Coord c, int couleur);
 	
 	// Enlève un termite d'une case si la case en contien un, sinon renvoie une erreur
 	void enleveTermite(Coord c);

@@ -12,8 +12,8 @@ using namespace std;
 #include "grille.hpp"
 #include "coord.hpp"
 
-
 vector<Termite> liste_de_termites = {};
+
 
 Termite::Termite(int id, Coord coord) : idT{id}, coordonnee{coord}{
 	if (int(liste_de_termites.size()) != id ){
@@ -25,6 +25,21 @@ Termite::Termite(int id, Coord coord) : idT{id}, coordonnee{coord}{
 	}
 }
 
+
+Termite::Termite(int id, Coord coord, Nids couleur) : idT{id}, coordonnee{coord}, nid{couleur} {
+	if (int(liste_de_termites.size()) != id ){
+		throw runtime_error("Chaque termite doit être doté d'un id unique!");
+	}
+
+	if(coordonnee.getLig()<0 or coordonnee.getLig()>TAILLE_GRILLE or coordonnee.getCol()<0 or coordonnee.getCol()>TAILLE_GRILLE) {
+		throw runtime_error("coordonnées non valides!");
+	}
+}
+
+
+Nids Termite::nidTermite() const{
+	return nid;
+}
 
 Direction Termite::directionTermite() const{
 	//Donne la direction vers laquelle est orienté le termite
@@ -103,7 +118,7 @@ void Termite::avanceTermite(Grille &g){
 
 		g.poseTermite(coordonnee, idT);
 
-		++probaPoserBrindille;
+		// ++probaPoserBrindille;
 	}
 	catch(runtime_error &e){return;}
 }
@@ -129,7 +144,7 @@ void Termite::chargeBrindille(Grille &g){
 		try{
 			g.enleveBrindille(devantTermite());
 			brindille = true;
-  			probaPoserBrindille = 0;
+  			// probaPoserBrindille = 0;
 
 			avanceTermite(g);
 		}
@@ -137,33 +152,44 @@ void Termite::chargeBrindille(Grille &g){
 	// }
 }
 
+bool Termite::caseMemeNid(Grille &g){
+	bool oui = false;
+	for(int i=0;i<=7;i++){
+		try {
+			if (g.couleurBrindille(devantTermite()) == int(nid)) oui = true;
+		}
+		catch(invalid_argument &e){;}
+		tourneADroite();
+	}
+	return oui;
+}
+
 void Termite::dechargeBrindille(Grille &g){
 	//décharge le termite de sa brindille.
-	// if (brindille){
+	//if (caseMemeNid(g)){
 		try{
-			g.poseBrindille(devantTermite());
+			g.poseBrindille(devantTermite(), int(nid));
 			brindille = false;
-  			probaPoserBrindille = 0;
+  			// probaPoserBrindille = 0;
 			tourneSurPlace = true;
 		}
 		catch(invalid_argument &e){return;}
 
-	// }
+	//}
 }
 
-void Termite::chargeOuDechargeBrindille (Grille &g){
+void Termite::chargeOuDechargeBrindille(Grille &g){
 
-	if (probaPoserBrindille >= NB_DEPLACEMENTS){
-		// essaie de charger la brindille
-		try {
-			chargeBrindille(g);
+	// essaie de charger la brindille
+	try {
+		chargeBrindille(g);
+	}
+	catch(runtime_error &e){
+		// Sinon essaie de decharger la decharger
+		try{
+			if (caseMemeNid(g)) dechargeBrindille(g);
 		}
-		catch(runtime_error &e){
-			// Sinon essaie de decharger la decharger
-			try{
-				dechargeBrindille(g);
-			}
-			catch ( runtime_error &e ){return;}
-		}
+		catch ( runtime_error &e ){return;}
+	
 	}
 }

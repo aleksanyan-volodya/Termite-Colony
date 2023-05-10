@@ -28,18 +28,19 @@ bool Grille::contientTermite(Coord c) const{
 }
 
 bool Grille::contientBrindille(Coord c) const{
-	return Grid[c.getLig()][c.getCol()].estBrindille;
+	return Grid[c.getLig()][c.getCol()].estBrindille != -1;
 }
 
 bool Grille::estVide(Coord c) const{
 	return !contientBrindille(c) and !contientTermite(c);
 }
 
-void Grille::poseBrindille(Coord c){
+
+void Grille::poseBrindille(Coord c, int couleur){
 	if ( !estVide(c) ){
 		throw runtime_error ("La case n'est pas vide"); // !!!!!
 	}
-	Grid[c.getLig()][c.getCol()].estBrindille = true;
+	Grid[c.getLig()][c.getCol()].estBrindille = couleur;
 }
 
 void Grille::enleveBrindille(Coord c){
@@ -47,7 +48,7 @@ void Grille::enleveBrindille(Coord c){
 		throw runtime_error ("La case ne contient pas de brandille"); // !!!!!
 	}
 
-	Grid[c.getLig()][c.getCol()].estBrindille = false;
+	Grid[c.getLig()][c.getCol()].estBrindille = -1;
 }
 
 void Grille::poseTermite(Coord c, int idT){
@@ -73,5 +74,8 @@ int Grille::numeroTermite(Coord c) const{
 	return Grid[c.getLig()][c.getCol()].numero_termite;
 }
 
+int Grille::couleurBrindille(Coord c) const{
+	return Grid[c.getLig()][c.getCol()].estBrindille;
+}
 
 

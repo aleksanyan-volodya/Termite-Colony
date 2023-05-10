@@ -13,8 +13,13 @@
 
 
 const int NB_TERMITES = 15;	// nb de termites
-const int NB_DEPLACEMENTS = 2;	// nb de déplacements avant de poser/deposer une brindille
+// const int NB_DEPLACEMENTS = 2;	// nb de déplacements avant de poser/deposer une brindille
 const int PROBABILITE_AVANCER = 80;	// probabilite (en %) que le termite avance
+
+enum Nids
+{
+	rouge, vert, bleu
+};
 
 
 class Termite{
@@ -24,16 +29,20 @@ class Termite{
 	Coord coordonnee;
 	Direction direction = (Direction)(rand() % 8);	// changer si lors des tests
 	bool brindille = false;
-	int probaPoserBrindille = 0; // ce n'est pas vraiment un proba mais je ne sais comment nommer
+	// int probaPoserBrindille = 0; // ce n'est pas vraiment un proba mais je ne sais comment nommer
 
 	bool tourneSurPlace = false; // Pas vraiment utilie pou l'instant
 	
+	Nids nid = (Nids)(rand() % 3); //
+
 	public:
 		//Constructeur
 		Termite(int id, Coord coord);
+		Termite(int id, Coord coord, Nids couleur);
 
 		//méthodes
 		Direction directionTermite() const; //Donne la direction vers laquelle est orienté le termite
+		Nids nidTermite() const; // Donne la couleur du termite
 		Coord devantTermite () const; //Donne les coordonnée de la case devant le termite.
 		
 		bool porteBrindille () const; //Indique si le termite porte une brindille.
@@ -50,7 +59,7 @@ class Termite{
 		void avanceTermite(Grille &g); //Avance d'une case comme sur une grille normale
 
 		//void avanceTore  (Grille &g); //Avance d'une case comme sur un tore
-
+		bool caseMemeNid(Grille &g); // Renvoie s'il y a une brindille de meme couleur que le nid autour
 		void marcheAleatoire (Grille &g);	// Avance d'une case dans une direction aléatoire.
 		void chargeBrindille   (Grille &g);	// Charge le termite d'une brindille.
 		void dechargeBrindille (Grille &g);	// décharge le termite de sa brindille.
