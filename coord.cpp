@@ -81,4 +81,3 @@ Direction demi_tour(Direction d){
 	return Direction((int(d)+4)%8);
 }
 // catch (invalid_argument &e) {return false;}
-

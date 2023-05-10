@@ -1,7 +1,6 @@
 CXX=g++
 CXXFLAGS= -Wall -std=c++11 -g -O3
 EXEC_FILES= main
-SFML_BRR = -lsfml-graphics -lsfml-window -lsfml-system
 
 all: main
 
@@ -10,19 +9,17 @@ all: main
 	$(CXX) -o $@ -c $< $(CXXFLAGS)
 
 # fichier executable
-main: Termite.o grille.o coord.o main.o 
+main: coord.o grille.o main.o
 	$(CXX) -o $@ $^ $(LDFLAGS)
 
 # fichiers objets
-main.o: grille.hpp coord.hpp Termite.hpp
-Termite.o: Termite.hpp grille.hpp coord.hpp
+main.o: main.cpp grille.hpp coord.hpp
 grille.o: grille.hpp coord.hpp
 coord.o: coord.hpp
-test.o: test.cpp
 
 #APRES  termite.o grille.o jeu.o
-tests: test.o coord.o grille.o Termite.o
-	$(CXX) -o $@ $^ $(LDFLAGS)
+tests: test.o coord.o grille.o
+	$(CXX) -o tests test.o coord.o
 
 clean:
 	rm -f *.o $(EXEC_FILES)

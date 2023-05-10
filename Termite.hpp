@@ -12,9 +12,9 @@
 #include "coord.hpp"
 
 
-const int NB_TERMITES = 10;	// nb de termites
-const int NB_DEPLACEMENTS = 6;	// nb de déplacements avant de poser/deposer une brindille
-const int PROBABILITE_AVANCER = 10;	// probabilite (en %) que le termite avance
+const int NB_TERMITES = 15;	// nb de termites
+const int NB_DEPLACEMENTS = 2;	// nb de déplacements avant de poser/deposer une brindille
+const int PROBABILITE_AVANCER = 80;	// probabilite (en %) que le termite avance
 
 
 class Termite{
@@ -56,9 +56,7 @@ class Termite{
 		void dechargeBrindille (Grille &g);	// décharge le termite de sa brindille.
 
 		void chargeOuDechargeBrindille (Grille &g); // Charge/Decharge une bridille};
-
-vector<Termite> liste_de_termites = {};
-
+};
 /*struct Nids{
 	vector<Termite> liste_de_termites = {};};*/
 

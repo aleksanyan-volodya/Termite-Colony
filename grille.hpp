@@ -11,7 +11,7 @@
 #include "coord.hpp"
 
 const int TAILLE_GRILLE = 10; // Taille de la grille
-const int NB_BRINDILLE = 10;
+const int NB_BRINDILLE = 30;
 
 struct Case{
 	bool estBrindille; // Une brindille ?

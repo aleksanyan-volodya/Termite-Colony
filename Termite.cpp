@@ -13,14 +13,15 @@ using namespace std;
 #include "coord.hpp"
 
 
+vector<Termite> liste_de_termites = {};
 
 Termite::Termite(int id, Coord coord) : idT{id}, coordonnee{coord}{
 	if (int(liste_de_termites.size()) != id ){
-		throw invalid_argument("Chaque termite doit être doté d'un id unique!");
+		throw runtime_error("Chaque termite doit être doté d'un id unique!");
 	}
 
 	if(coordonnee.getLig()<0 or coordonnee.getLig()>TAILLE_GRILLE or coordonnee.getCol()<0 or coordonnee.getCol()>TAILLE_GRILLE) {
-		throw invalid_argument("coordonnées non valides!");
+		throw runtime_error("coordonnées non valides!");
 	}
 }
 
@@ -57,7 +58,7 @@ bool Termite::laVoieEstLibre(const Grille &g) {
 	try{
 		tourneSurPlace = !g.estVide(devantTermite());
 	}
-	catch (invalid_argument &e) {
+	catch (runtime_error &e) {
 		tourneSurPlace = true;
 	}
 
@@ -68,7 +69,7 @@ bool Termite::brindilleEnFace(const Grille &g) const{
 	try {
 		return g.contientBrindille(devantTermite());
 	}
-	catch (invalid_argument &e) {
+	catch (runtime_error &e) {
 		return false;
 	}
 }
@@ -104,7 +105,7 @@ void Termite::avanceTermite(Grille &g){
 
 		++probaPoserBrindille;
 	}
-	catch(invalid_argument &e){return;}
+	catch(runtime_error &e){return;}
 }
 
 void Termite::marcheAleatoire(Grille &g){
@@ -113,7 +114,7 @@ void Termite::marcheAleatoire(Grille &g){
   		devantCoord(coordonnee, direction);
 		if (!enferme(g)){
 			// le termite avance tout droit à {PROBA_AVANCER}% des cas
-			if ((rand()%100)+1 <= PROBA_AVANCER) avanceTermite(g);
+			if ((rand()%100)+1 <= PROBABILITE_AVANCER) avanceTermite(g);
 			//Sinon il tourne à droite tant que la case en face de lui n'est pas libre
 			else 								tourneAleat();
 		}
@@ -124,7 +125,7 @@ void Termite::marcheAleatoire(Grille &g){
 
 void Termite::chargeBrindille(Grille &g){
 	//Charge le termite d'une brindille.
-	if (!brindille){
+	// if (!brindille){
 		try{
 			g.enleveBrindille(devantTermite());
 			brindille = true;
@@ -133,12 +134,12 @@ void Termite::chargeBrindille(Grille &g){
 			avanceTermite(g);
 		}
 		catch(invalid_argument &e){return;}
-	}
+	// }
 }
 
 void Termite::dechargeBrindille(Grille &g){
 	//décharge le termite de sa brindille.
-	if (brindille){
+	// if (brindille){
 		try{
 			g.poseBrindille(devantTermite());
 			brindille = false;
@@ -146,7 +147,8 @@ void Termite::dechargeBrindille(Grille &g){
 			tourneSurPlace = true;
 		}
 		catch(invalid_argument &e){return;}
-	}
+
+	// }
 }
 
 void Termite::chargeOuDechargeBrindille (Grille &g){
@@ -156,14 +158,12 @@ void Termite::chargeOuDechargeBrindille (Grille &g){
 		try {
 			chargeBrindille(g);
 		}
-		catch(invalid_argument &e){
+		catch(runtime_error &e){
 			// Sinon essaie de decharger la decharger
 			try{
 				dechargeBrindille(g);
 			}
-			catch ( invalid_argument &e ){
-				return;
-			}
+			catch ( runtime_error &e ){return;}
 		}
 	}
 }

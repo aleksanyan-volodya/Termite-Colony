@@ -12,6 +12,7 @@ using namespace std;
 #include "coord.hpp"
 #include "grille.hpp"
 #include "Termite.hpp"
+#include "Termite.cpp"
 
 
 // Affichage de termite
@@ -134,9 +135,9 @@ bool controlleur(int &nbPas){
   // Modifie le nombre de pas
   if (input == "1") nbPas *=2;
   else if (input == "2") nbPas /= 2;
-
+  else if (input == "3") return false;
   //Arrete le programme si "3" est saisi
-  return (input != "3");
+  return true;
 }
 
 
@@ -155,7 +156,8 @@ int main(int argc, char const *argv[]){
     cin >> nbPas;
 	
     // la boucle du jeu
-    while(controlleur(nbPas)){
+    // while(controlleur(nbPas)){
+    while(true){
 
         // Les actions du jeu
         for (int i = 0; i < nbPas; ++i){
@@ -166,7 +168,7 @@ int main(int argc, char const *argv[]){
         }
 
         system("clear");
-        usleep(1000); // pour faire moins rapide
+        usleep(1); // pour faire moins rapide
         cout << grille << endl;
     }
 
