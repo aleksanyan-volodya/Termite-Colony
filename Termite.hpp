@@ -13,12 +13,14 @@
 
 
 const int NB_TERMITES = 10;	// nb de termites
-// const int NB_DEPLACEMENTS = 2;	// nb de déplacements avant de poser/deposer une brindille
+const int PROBABILITE_PRENDRE_BRINDILLE = 90;
+const int PROBABILITE_POSER_BRINDILLE = 10;
+const int NB_DEPLACEMENTS = 1;	// nb de déplacements avant de poser/deposer une brindille
 const int PROBABILITE_AVANCER = 80;	// probabilite (en %) que le termite avance
 
 enum Nids
 {
-	blanc, rouge, vert, bleu
+	rouge, jaune
 };
 
 
@@ -29,11 +31,11 @@ class Termite{
 	Coord coordonnee;
 	Direction direction = (Direction)(rand() % 8);	// changer si lors des tests
 	bool brindille = false;
-	// int probaPoserBrindille = 0; // ce n'est pas vraiment un proba mais je ne sais comment nommer
+	int probaPoserBrindille = 0; // ce n'est pas vraiment un proba mais je ne sais comment nommer
 
 	bool tourneSurPlace = false; // Pas vraiment utilie pou l'instant
 	
-	Nids nid = (Nids)(1 + (rand() % 3)); //
+	Nids nid = (Nids)((rand() % 2)); //
 
 	public:
 		//Constructeur

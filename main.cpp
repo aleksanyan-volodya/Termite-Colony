@@ -19,10 +19,8 @@ using namespace std;
 // Affichage de grille
 ostream &operator<<(ostream &out, Grille grille){
     // debut premiere ligne
-    system("clear");
     out<<"\033[H";
 
-    //out<<"\033[47m";
     out<< " ";
     for (int i = 0; i < TAILLE_GRILLE; ++i) {
         out << "___";
@@ -80,7 +78,6 @@ ostream &operator<<(ostream &out, Grille grille){
 
         out << "||"<<endl; // mur de droite
     }
-    //out << "\033[m";
     return out;
 }
 
@@ -118,11 +115,18 @@ void generationBrindille(Grille &grille){
       lig = rand()%TAILLE_GRILLE;
       col = rand()%TAILLE_GRILLE;
     } while(!grille.estVide({lig,col}));
-    if (i == 0) grille.poseBrindille({lig,col}, 1);
-    else if (i == 1) grille.poseBrindille({lig,col}, 2);
-    else if (i == 2) grille.poseBrindille({lig,col}, 2);
-    else grille.poseBrindille({lig,col}, 0);
+    grille.poseBrindille({lig,col}, 0);
   }
+  if (not(grille.estVide({0,0}))){
+    grille.enleveBrindille({0,0});
+  }
+  grille.poseBrindille({0,0}, 1);
+
+  if (not(grille.estVide({TAILLE_GRILLE-1,TAILLE_GRILLE-1}))){
+    grille.enleveBrindille({TAILLE_GRILLE-1,TAILLE_GRILLE-1});
+  }
+  grille.poseBrindille({TAILLE_GRILLE-1,TAILLE_GRILLE-1}, 2);
+
 }
 
 // Cette fonction a été trouvé sur internet
@@ -136,10 +140,11 @@ bool controlleur(int &nbPas){
 
   // Le nombre de pas
   if (input == "1") nbPas *=2;
-  else if (input == "2") nbPas /= 2;
+  else if (input == "2") nbPas = (nbPas +1) / 2;
   
   //Arrete le programme si "3" est saisi
   if (input == "3") return false;
+  nbPas = nbPas%424242;
   return true;
 }
 
@@ -150,17 +155,17 @@ int main(int argc, char const *argv[]){
 	
     // initialisation de grille
     Grille grille;
-    generationTermites(grille);
     generationBrindille(grille);
+    generationTermites(grille);
 
-
-    int nbPas = 0;
+    system("clear");
+    int nbPas = 1;
     cout << "Saisir le nombre de pas: " ;
     cin >> nbPas;
 	
     // la boucle du jeu
-    //while(controlleur(nbPas)){
-    while(true){
+    while(controlleur(nbPas)){
+    //while(true){
 
         // Les actions du jeu
         for (int i = 0; i < nbPas; ++i){
@@ -168,11 +173,19 @@ int main(int argc, char const *argv[]){
                 liste_de_termites[i].marcheAleatoire(grille);
                 liste_de_termites[i].chargeOuDechargeBrindille(grille);
             }
-        }
-        usleep(1); // pour faire moins rapide
+        usleep(10000); // pour faire moins rapide
+        system("clear");
         cout << grille << endl;
+        }
+        cout <<"\n\033[45m";
+        cout <<"\tEntrez un caractère pour continuer avec {"<<nbPas<<"} pas\n";
+        cout <<"\t1 : Multiplie le nombre de pas par deux   \n"; 
+        cout <<"\t2 : Divise le nombre de pas par deux      \n" ;
+        cout <<"\t3 : Affiche l'état finale de la grille    \n"; 
+        cout << "\033[m" << endl;
     }
-
+    
+    system("clear");
     // l'etat finale de la grille
 	cout << grille << endl;
 	
