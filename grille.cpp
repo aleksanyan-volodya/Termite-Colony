@@ -2,7 +2,7 @@
 
 #include <exception>
 #include <iostream>
-
+#include <string>
 using namespace std;
 
 
@@ -79,3 +79,11 @@ int Grille::couleurBrindille(Coord c) const{
 }
 
 
+string Grille::afficherBrindille(Coord c) const{
+    switch(couleurBrindille(c)){
+        case 0: return "\x1b[1m#\x1b[0m";
+        case 1: return "\x1b[31m#\x1b[0m";
+        case 2: return "\x1b[32m#\x1b[0m";
+        case 3: return "\x1b[36m#\x1b[0m";
+    }
+}

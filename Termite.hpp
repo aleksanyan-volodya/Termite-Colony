@@ -12,13 +12,13 @@
 #include "coord.hpp"
 
 
-const int NB_TERMITES = 15;	// nb de termites
+const int NB_TERMITES = 10;	// nb de termites
 // const int NB_DEPLACEMENTS = 2;	// nb de déplacements avant de poser/deposer une brindille
 const int PROBABILITE_AVANCER = 80;	// probabilite (en %) que le termite avance
 
 enum Nids
 {
-	rouge, vert, bleu
+	blanc, rouge, vert, bleu
 };
 
 
@@ -33,7 +33,7 @@ class Termite{
 
 	bool tourneSurPlace = false; // Pas vraiment utilie pou l'instant
 	
-	Nids nid = (Nids)(rand() % 3); //
+	Nids nid = (Nids)(1 + (rand() % 3)); //
 
 	public:
 		//Constructeur
@@ -66,7 +66,8 @@ class Termite{
 
 		void chargeOuDechargeBrindille (Grille &g); // Charge/Decharge une bridille};
 };
-/*struct Nids{
-	vector<Termite> liste_de_termites = {};};*/
+
+ostream &operator<<(ostream &out, Termite termite);
+
 
 #endif

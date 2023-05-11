@@ -37,6 +37,16 @@ Termite::Termite(int id, Coord coord, Nids couleur) : idT{id}, coordonnee{coord}
 }
 
 
+ostream &operator<<(ostream &out, Termite termite) { //
+    switch(termite.nidTermite()){
+        case Nids::rouge: out << "\x1b[31m" << termite.directionTermite() << "\x1b[0m";  break;
+        case Nids::vert:  out << "\x1b[32m" << termite.directionTermite() << "\x1b[0m";  break;
+        case Nids::bleu:  out << "\x1b[36m" << termite.directionTermite() << "\x1b[0m";  break;
+    }
+    return out;
+}
+
+
 Nids Termite::nidTermite() const{
 	return nid;
 }
@@ -130,7 +140,7 @@ void Termite::marcheAleatoire(Grille &g){
 		if (!enferme(g)){
 			// le termite avance tout droit à {PROBA_AVANCER}% des cas
 			if ((rand()%100)+1 <= PROBABILITE_AVANCER) avanceTermite(g);
-			//Sinon il tourne à droite tant que la case en face de lui n'est pas libre
+			//Sinon il tourne aleatoirement
 			else 								tourneAleat();
 		}
 	}catch(invalid_argument &e){
@@ -140,7 +150,7 @@ void Termite::marcheAleatoire(Grille &g){
 
 void Termite::chargeBrindille(Grille &g){
 	//Charge le termite d'une brindille.
-	// if (!brindille){
+	if (!brindille){
 		try{
 			g.enleveBrindille(devantTermite());
 			brindille = true;
@@ -149,7 +159,7 @@ void Termite::chargeBrindille(Grille &g){
 			avanceTermite(g);
 		}
 		catch(invalid_argument &e){return;}
-	// }
+	}
 }
 
 bool Termite::caseMemeNid(Grille &g){
@@ -166,16 +176,14 @@ bool Termite::caseMemeNid(Grille &g){
 
 void Termite::dechargeBrindille(Grille &g){
 	//décharge le termite de sa brindille.
-	//if (caseMemeNid(g)){
-		try{
-			g.poseBrindille(devantTermite(), int(nid));
-			brindille = false;
-  			// probaPoserBrindille = 0;
-			tourneSurPlace = true;
-		}
-		catch(invalid_argument &e){return;}
+	try{
+		g.poseBrindille(devantTermite(), int(nid));
+		brindille = false;
+			// probaPoserBrindille = 0;
+		tourneSurPlace = true;
+	}
+	catch(invalid_argument &e){return;}
 
-	//}
 }
 
 void Termite::chargeOuDechargeBrindille(Grille &g){

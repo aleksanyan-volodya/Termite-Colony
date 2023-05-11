@@ -14,20 +14,16 @@ using namespace std;
 #include "Termite.hpp"
 #include "Termite.cpp"
 
-//HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
 
-
-// Affichage de termite
-ostream &operator<<(ostream &out, Termite termite) { //
-    if (termite.nidTermite() == 1) { out << "\x1B[31" ;}
-    out <<termite.directionTermite();
-    return out;
-}
 
 // Affichage de grille
-ostream &operator<<(ostream &out, Grille G){
+ostream &operator<<(ostream &out, Grille grille){
     // debut premiere ligne
-    out<<"\033[47m" << " ";
+    system("clear");
+    out<<"\033[H";
+
+    //out<<"\033[47m";
+    out<< " ";
     for (int i = 0; i < TAILLE_GRILLE; ++i) {
         out << "___";
     }
@@ -45,13 +41,12 @@ ostream &operator<<(ostream &out, Grille G){
                 out << " "; // on met un espace pour faire beau
 
                 // termites
-                if (G.contientTermite({lig,col}) ){
-                    out << liste_de_termites[G.Grid[lig][col].numero_termite];
+                if (grille.contientTermite({lig,col}) ){
+                    out << liste_de_termites[grille.Grid[lig][col].numero_termite];
                 }
                 // brindilles
-                else if (G.contientBrindille({lig,col})){
-
-                    out << "#"; //
+                else if (grille.contientBrindille({lig,col})){
+                    out << grille.afficherBrindille({lig,col}); //
                 }
                 // vide
                 else{
@@ -67,12 +62,12 @@ ostream &operator<<(ostream &out, Grille G){
                 out << "_"; // mur d'en bas
 
                 // termites
-                if (G.contientTermite({lig,col}) ){
-                    out << liste_de_termites[G.Grid[lig][col].numero_termite];
+                if (grille.contientTermite({lig,col}) ){
+                    out << liste_de_termites[grille.Grid[lig][col].numero_termite];
                 }
                 // brindilles
-                else if (G.contientBrindille({lig,col})){
-                    out << "#"; //
+                else if (grille.contientBrindille({lig,col})){
+                    out << grille.afficherBrindille({lig,col}); //
                 }
                 // vide
                 else{
@@ -118,13 +113,15 @@ void generationBrindille(Grille &grille){
   int col;
   
   //Trouve une case vide dans la grille
-  for (int i = 0; i < NB_BRINDILLE; ++i){
+  for (int i = 0; i < NB_BRINDILLE - 2; ++i){
     do {
       lig = rand()%TAILLE_GRILLE;
       col = rand()%TAILLE_GRILLE;
     } while(!grille.estVide({lig,col}));
-
-    grille.poseBrindille({lig,col}, 0);
+    if (i == 0) grille.poseBrindille({lig,col}, 1);
+    else if (i == 1) grille.poseBrindille({lig,col}, 2);
+    else if (i == 2) grille.poseBrindille({lig,col}, 2);
+    else grille.poseBrindille({lig,col}, 0);
   }
 }
 
@@ -162,8 +159,8 @@ int main(int argc, char const *argv[]){
     cin >> nbPas;
 	
     // la boucle du jeu
-    while(controlleur(nbPas)){
-    //while(true){
+    //while(controlleur(nbPas)){
+    while(true){
 
         // Les actions du jeu
         for (int i = 0; i < nbPas; ++i){
@@ -172,8 +169,6 @@ int main(int argc, char const *argv[]){
                 liste_de_termites[i].chargeOuDechargeBrindille(grille);
             }
         }
-
-        system("clear");
         usleep(1); // pour faire moins rapide
         cout << grille << endl;
     }

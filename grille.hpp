@@ -2,6 +2,7 @@
 
 #include <exception>
 #include <iostream>
+#include <string>
 
 
 
@@ -57,6 +58,7 @@ struct Grille{
 	void enleveTermite(Coord c);
 	// Pose un termite si la case est vide, sinon renvoies une erreur
 	void poseTermite(Coord c, int idT);
+	string afficherBrindille(Coord c) const;
 
 };
 

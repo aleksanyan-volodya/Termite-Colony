@@ -34,13 +34,13 @@ bool operator==(Coord z, Coord w) {
 // Affiche une direction
 ostream &operator<<(ostream &out, Direction d){
 	switch(d){
-		case Direction::nordOuest: out << "↖";	break;
-		case Direction::nord: 		out << "↑"; break;
-		case Direction::nordEst: 	out << "↗"; break;
+		case Direction::nordOuest: out << "↙";	break;
+		case Direction::nord: 		out << "↓"; break;
+		case Direction::nordEst: 	out << "↘"; break;
 		case Direction::est: 		out << "→"; break;
-		case Direction::sudEst: 	out << "↘"; break;
-		case Direction::sud: 		out << "↓"; break;
-		case Direction::sudOuest: 	out << "↙"; break;
+		case Direction::sudEst: 	out << "↗"; break;
+		case Direction::sud: 		out << "↑"; break;
+		case Direction::sudOuest: 	out << "↖"; break;
 		case Direction::ouest: 		out << "←"; break;
 	}
 
